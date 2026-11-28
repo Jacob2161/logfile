@@ -3,7 +3,8 @@ package logfile
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
+	json "encoding/json/v2"
 	"fmt"
 	"log/slog"
 	"os"
@@ -266,7 +267,7 @@ func TestConcurrentSlogWriters(t *testing.T) {
 		t.Fatalf("got %d lines, want 1600", len(lines))
 	}
 	for _, line := range lines {
-		if !json.Valid(line) {
+		if !jsontext.Value(line).IsValid() {
 			t.Fatalf("a line is not one JSON record: %q", line)
 		}
 	}
